@@ -321,6 +321,16 @@ footer .wrap { padding-block: 16px calc(16px + env(safe-area-inset-bottom, 0px))
 .ring button:hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--hi) 45%, transparent); }
 .orbit:hover .ring, .orbit:hover .ring button, .orbit:focus-within .ring, .orbit:focus-within .ring button { animation-play-state: paused; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.skill-pop { width: min(360px, 100%); padding: 12px 14px 14px; border-radius: 14px; background: color-mix(in srgb, var(--band-ink) 9%, var(--band)); border: 1px solid color-mix(in srgb, var(--band-ink) 18%, transparent); color: var(--band-ink); font-size: 15px; text-align: left; }
+.skill-pop.in { animation: popin .3s var(--ease); }
+@keyframes popin { from { opacity: 0; transform: translateY(-6px); } }
+.sp-head { display: flex; justify-content: space-between; align-items: center; }
+.sp-head b { color: var(--hi); font-size: 16px; }
+.sp-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--band-muted); font-size: 20px; cursor: pointer; }
+.sp-x:hover { color: var(--band-ink); }
+.skill-pop p { color: var(--band-muted); margin-top: 2px; line-height: 1.5; }
+.sp-go { margin-top: 10px; border: 0; background: none; color: var(--hi); font-weight: 700; padding: 0; cursor: pointer; min-height: 32px; }
+.ring button.on { box-shadow: 0 0 0 3px var(--band-ink); }
 .orbit-hint { font-size: 13px; color: var(--band-muted); margin-top: -6px; }
 .grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; padding: 4px 4px 18px; scrollbar-width: thin; }
 .card { flex: 0 0 min(400px, 86%); scroll-snap-align: start; border-radius: 20px; }
@@ -966,10 +976,34 @@ details, dialog, .viz { border-radius: 18px; }
   ph.replaceWith(o); o.appendChild(ph);
   const hint = document.createElement('p'); hint.className = 'orbit-hint'; hint.textContent = 'Click a skill to see where I’ve used it';
   o.after(hint);
+  // Where each orbit skill was used. Skills used in a project list those projects automatically.
+  const uses = {
+    'Embedded systems': 'In my Embedded Systems class I built a color-mixing game and a jumping game on an MSP432 microcontroller.',
+    'C++': 'Used with C for projects in my Embedded Systems and Computational Engineering classes.',
+    'Verilog': 'Used in my digital systems classes for hands-on projects working with machine instructions and assembly.'
+  };
+  const pop = document.createElement('div'); pop.className = 'skill-pop'; pop.hidden = true; pop.setAttribute('role', 'status');
+  hint.after(pop);
+  let shown = null;
+  const showSkill = name => {
+    if (shown === name && !pop.hidden) { pop.hidden = true; shown = null; return; }
+    shown = name;
+    const used = [...document.querySelectorAll('#grid .card')].filter(c => [...c.querySelectorAll('.tags span')].some(t => t.dataset.t === name)).map(c => c.querySelector('h3').textContent);
+    const list = used.length > 1 ? used.slice(0, -1).join(', ') + ' and ' + used.at(-1) : used[0];
+    const text = used.length ? `Used in ${list}.` + (uses[name] ? ' ' + uses[name] : '') : (uses[name] || '');
+    pop.innerHTML = `<div class="sp-head"><b></b><button type="button" class="sp-x" aria-label="Close">×</button></div><p></p>` + (used.length ? `<button type="button" class="sp-go">See ${used.length > 1 ? 'these projects' : 'the project'} →</button>` : '');
+    pop.querySelector('b').textContent = name;
+    pop.querySelector('p').textContent = text;
+    pop.hidden = false;
+    pop.classList.remove('in'); void pop.offsetWidth; pop.classList.add('in');
+    o.querySelectorAll('button[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === name));
+  };
+  pop.addEventListener('click', e => {
+    if (e.target.closest('.sp-x')) { pop.hidden = true; shown = null; o.querySelectorAll('button.on').forEach(b => b.classList.remove('on')); }
+    if (e.target.closest('.sp-go')) document.querySelector(`#skillset button[data-s="${shown}"]`)?.click();
+  });
   o.addEventListener('click', e => {
-    const b = e.target.closest('button[data-s]'); if (!b) return;
-    const t = document.querySelector(`#skillset button[data-s="${b.dataset.s}"]`);
-    if (t) t.click(); else document.getElementById('skills').scrollIntoView({ behavior: 'smooth' });
+    const b = e.target.closest('button[data-s]'); if (b) showSkill(b.dataset.s);
   });
   const head = document.querySelector('#projects .sec-head');
   const c = document.createElement('div'); c.className = 'car-btns';
