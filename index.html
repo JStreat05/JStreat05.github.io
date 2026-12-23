@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joshua Streat</title>
+<meta name="description" content="Joshua Streat, Computer Engineering student at Virginia Tech focused on machine learning and computer vision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600;700&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121412);
+  --ink: light-dark(#1a1a1a, #ebebe7);
+  --muted: light-dark(#63635e, #a3a39c);
+  --line: light-dark(#e4e4de, #2b2d2a);
+  --soft: light-dark(#f3f5f1, #1a1e1b);
+  --accent: light-dark(#1f5a3f, #8cc4a5);
+  --on-accent: light-dark(#ffffff, #10231a);
+  --band: light-dark(#1d4a35, #0f2419);
+  --band-ink: #f3f1e8;
+  --band-muted: #b9c9bd;
+  --honey: #f2b33d;
+  --comb: #2a2116;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--honey); outline-offset: 3px; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); }
+
+/* ---------- Header band ---------- */
+.band { background: var(--band); color: var(--band-ink); padding-top: env(safe-area-inset-top, 0px); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 64px 40px; }
+h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 6vw, 58px); line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 10px; }
+.tagline { font-family: var(--serif); font-size: clamp(22px, 3vw, 28px); line-height: 1.3; margin-bottom: 20px; color: var(--band-muted); }
+.rot { display: inline-grid; vertical-align: bottom; overflow: hidden; height: 1.3em; color: var(--honey); font-style: italic; }
+.rot span { grid-area: 1 / 1; transition: transform .6s var(--ease), opacity .6s var(--ease); }
+.rot span:not(.on) { transform: translateY(100%); opacity: 0; }
+.rot span.out { transform: translateY(-100%); opacity: 0; }
+.intro { font-size: 18px; margin-bottom: 26px; max-width: 36em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: transform .25s var(--ease), background .25s, color .25s, border-color .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.honey { background: var(--honey); color: #2a2116; }
+.btn.ghost { background: transparent; color: var(--band-ink); border-color: rgba(243, 241, 232, .45); }
+.btn.ghost:hover { border-color: var(--band-ink); }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.side { display: grid; gap: 22px; }
+.me { display: flex; align-items: center; gap: 16px; }
+.photo { width: 84px; height: 84px; border-radius: 50%; flex: none; display: grid; place-items: center; overflow: hidden; background: var(--honey); color: #2a2116; font: 600 30px var(--serif); box-shadow: 0 0 0 4px rgba(243, 241, 232, .15); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.me-links { display: grid; gap: 2px; font-size: 16px; }
+.band a.plain, .copy { color: var(--band-ink); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .3s var(--ease); padding: 0 0 1px; border: 0; cursor: pointer; text-align: left; justify-self: start; }
+.band a.plain:hover, .copy:hover { background-size: 100% 1px; }
+.me-links span { color: var(--band-muted); }
+.status { display: flex; gap: 12px; align-items: baseline; font-size: 16px; color: var(--band-muted); }
+.status i { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--honey); animation: pulse 2.4s infinite; transform: translateY(-1px); }
+.status b { color: var(--band-ink); margin-right: 4px; }
+.now { list-style: none; margin: 0; padding: 0; border-left: 1px solid rgba(243, 241, 232, .25); }
+.now li { padding: 6px 0 6px 20px; position: relative; }
+.now li::before { content: ""; position: absolute; left: -4px; top: 15px; width: 7px; height: 7px; border-radius: 50%; background: var(--band-muted); }
+.now li:first-child::before { background: var(--honey); animation: pulse 2.4s infinite; }
+.now b { font-weight: 600; }
+.now span { display: block; font-size: 15px; color: var(--band-muted); }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(242, 179, 61, .6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(242, 179, 61, 0); } }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(243, 241, 232, .18); }
+.facts div { padding: 18px 0 22px; }
+.facts b { display: block; font: 600 clamp(26px, 3.4vw, 34px)/1.1 var(--serif); color: var(--band-ink); font-variant-numeric: tabular-nums; }
+.facts span { font-size: 14px; color: var(--band-muted); }
+
+/* ---------- Sticky nav ---------- */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.nav-links { position: relative; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.nav-links a { flex: none; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 12px 13px; transition: color .2s; }
+.nav-links a:first-child { padding-left: 0; }
+.nav-links a.on, .nav-links a:hover { color: var(--ink); }
+.nav-ink { position: absolute; bottom: 0; left: 0; height: 3px; width: 0; border-radius: 2px; background: var(--accent); transition: transform .4s var(--ease), width .4s var(--ease); }
+.nav-name { font: 600 17px var(--serif); color: var(--ink); text-decoration: none; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; white-space: nowrap; }
+.nav.stuck .nav-name { opacity: 1; transform: none; }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--honey); transform-origin: left; transform: scaleX(0); }
+
+/* ---------- Sections ---------- */
+.sec { padding-block: 64px 8px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
+h2 { font: 600 clamp(28px, 3.6vw, 36px)/1.15 var(--serif); margin: 0; }
+.sec-head p { color: var(--muted); font-size: 16px; }
+h3 { font: 600 21px/1.3 var(--serif); margin: 0; }
+
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal.seen { opacity: 1; transform: none; }
+.js .rise { opacity: 0; transform: translateY(14px); animation: rise .8s var(--ease) forwards; }
+.js .rise.d1 { animation-delay: .08s; } .js .rise.d2 { animation-delay: .16s; } .js .rise.d3 { animation-delay: .24s; } .js .rise.d4 { animation-delay: .32s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* Filters */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; display: inline-flex; align-items: center; gap: 6px; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip .x { font-size: 18px; line-height: 1; }
+
+/* Project cards */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+.card { display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); overflow: hidden; cursor: pointer; transition: transform .35s var(--ease), box-shadow .35s var(--ease), opacity .3s, border-color .3s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -22px rgba(0, 0, 0, .45); border-color: transparent; }
+.card.out { opacity: 0; transform: scale(.97); }
+.card.dim { opacity: .35; }
+.card[hidden] { display: none; }
+.art { height: 180px; position: relative; overflow: hidden; }
+.art svg { display: block; width: 100%; height: 100%; }
+.card-body { padding: 18px 20px 20px; display: grid; gap: 8px; flex: 1; }
+.card-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.card .role { font-size: 15px; color: var(--muted); }
+.card .blurb { font-size: 16px; }
+.stat { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+.stat b { font: 600 26px/1.1 var(--serif); color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 14px; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.tags span { font-size: 13px; padding: 2px 9px; border-radius: 999px; background: var(--soft); color: var(--muted); }
+.tags span.hit { background: var(--accent); color: var(--on-accent); }
+.open { font-weight: 600; font-size: 15px; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+.open i { font-style: normal; transition: transform .3s var(--ease); }
+.card:hover .open i { transform: translateX(4px); }
+
+/* Card art motion */
+.art .wig { transform-box: fill-box; transform-origin: center; }
+.card:hover .art .wig { animation: wig .18s ease-in-out infinite alternate; }
+@keyframes wig { from { transform: translateX(-3px) rotate(-6deg); } to { transform: translateX(3px) rotate(6deg); } }
+.art .m2 { opacity: 0; transition: opacity .3s; } .art .m1 { transition: opacity .3s; }
+.card:hover .art .m2 { opacity: 1; } .card:hover .art .m1 { opacity: 0; }
+.art .bit { transition: fill .35s; }
+.art .grow { transform-box: fill-box; transform-origin: bottom; transition: transform .6s var(--ease); transform: scaleY(.35); }
+.card:hover .art .grow, .seen .art .grow.auto { transform: scaleY(1); }
+
+/* Dialog */
+dialog { width: min(920px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5); }
+dialog::backdrop { background: rgba(10, 18, 13, .55); backdrop-filter: blur(3px); }
+dialog[open] { animation: pop .35s var(--ease); }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.dlg-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px 12px 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.dlg-bar h3 { font-size: 22px; }
+.dlg-nav { display: flex; gap: 6px; }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.icon-btn:hover { background: var(--soft); }
+.icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.dlg-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; padding: 24px; }
+.dlg-text .role { color: var(--muted); }
+.dlg-text p { margin-top: 10px; }
+.dlg-text ul { margin: 12px 0 0; padding-left: 20px; }
+.dlg-text li { margin-bottom: 6px; }
+.dlg-text li::marker { color: var(--muted); }
+.dlg-text .tech { color: var(--muted); font-size: 15px; margin-top: 12px; }
+.dlg-text .repo { display: inline-block; margin-top: 12px; font-weight: 600; }
+.dlg-wide { grid-column: 1 / -1; }
+
+/* Demos */
+.demos { display: none; }
+.viz { display: grid; gap: 12px; background: var(--soft); border-radius: 8px; padding: 16px; align-content: start; }
+.viz-title { font-size: 15px; font-weight: 600; }
+.note { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.note b { color: var(--ink); }
+.stage { aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; background: var(--comb); }
+.stage svg { display: block; width: 100%; height: 100%; }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 16px; }
+.controls label { display: grid; font-size: 14px; color: var(--muted); }
+.controls output { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+
+.steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 6px 0 0; }
+.steps::before, .steps::after { content: ""; position: absolute; top: 25px; left: 26px; right: 26px; height: 2px; background: var(--line); }
+.steps::after { background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 1.6s var(--ease) .2s; }
+.play .steps::after { transform: scaleX(1); }
+.steps li { position: relative; z-index: 1; }
+.steps h4 { font: 600 15px var(--sans); margin: 0 0 2px; }
+.steps p { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 2px solid var(--line); color: var(--muted); margin-bottom: 10px; transition: border-color .4s, color .4s; }
+.icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.play .icon { border-color: var(--accent); color: var(--accent); }
+.play li:nth-child(2) .icon { transition-delay: .5s; } .play li:nth-child(3) .icon { transition-delay: 1s; } .play li:nth-child(4) .icon { transition-delay: 1.5s; }
+
+.face-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; }
+.face { width: 120px; height: 120px; }
+.moods { display: flex; flex-wrap: wrap; gap: 6px; }
+.bars { display: grid; gap: 8px; }
+.bar { display: grid; grid-template-columns: 9em minmax(0, 1fr) 3.4em; gap: 10px; align-items: center; font-size: 14px; }
+.bar span { color: var(--muted); }
+.track { height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.fill { height: 100%; width: var(--w); border-radius: 6px; background: var(--muted); transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease); }
+.fill.hi { background: var(--accent); }
+.play .fill { transform: scaleX(1); }
+.play .bar:nth-child(2) .fill { transition-delay: .12s; } .play .bar:nth-child(3) .fill { transition-delay: .24s; } .play .bar:nth-child(4) .fill { transition-delay: .36s; }
+.bar b { text-align: right; font-variant-numeric: tabular-nums; }
+.msg { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.msg input { font: 16px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-height: 44px; width: 100%; }
+.blocks { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; padding: 6px; border-radius: 6px; background: linear-gradient(135deg, #6f8f6a, #c9b27a 45%, #8a6a4a); }
+.blocks i { aspect-ratio: 1; border-radius: 2px; background: rgba(255, 255, 255, .12); transition: background .3s, transform .3s var(--ease); }
+.blocks i.one { background: var(--honey); transform: scale(.82); }
+.blocks i.off { background: rgba(0, 0, 0, .12); }
+.nums { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.nums b { display: block; font: 600 30px/1.1 var(--serif); color: var(--accent); }
+.nums div { font-size: 14px; color: var(--muted); }
+
+/* ---------- Experience timeline ---------- */
+.tl { position: relative; list-style: none; margin: 0; padding: 0 0 0 34px; }
+.tl::before, .tl-fill { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.tl-fill { background: var(--accent); transform-origin: top; transform: scaleY(0); }
+.tl > li { position: relative; margin-bottom: 14px; }
+.tl > li::before { content: ""; position: absolute; left: -31px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); transition: border-color .4s, background .4s; z-index: 1; }
+.tl > li.lit::before { border-color: var(--accent); background: var(--accent); }
+details { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); transition: border-color .25s, box-shadow .25s; }
+details:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+details[open] { box-shadow: 0 14px 30px -24px rgba(0, 0, 0, .45); }
+summary { list-style: none; cursor: pointer; padding: 14px 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline; }
+summary::-webkit-details-marker { display: none; }
+summary .org { color: var(--muted); font-size: 16px; grid-column: 1; }
+summary .when { color: var(--muted); font-size: 15px; white-space: nowrap; grid-column: 2; grid-row: 1; }
+summary .kind { grid-column: 2; grid-row: 2; justify-self: end; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+summary h3 { font-size: 20px; }
+summary h3::after { content: "+"; display: inline-block; margin-left: 8px; font: 400 20px var(--sans); color: var(--muted); transition: transform .3s var(--ease); }
+details[open] summary h3::after { transform: rotate(45deg); }
+.det { padding: 0 18px 14px; }
+.det ul { margin: 0; padding-left: 20px; }
+.det li { margin-bottom: 5px; }
+.det li::marker { color: var(--muted); }
+details[open] .det { animation: drop .35s var(--ease); }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- Skills & education ---------- */
+.two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; }
+.skillset { display: grid; gap: 18px; }
+.skillset h4 { font: 600 15px var(--sans); color: var(--muted); margin: 0 0 8px; }
+.sk { display: flex; flex-wrap: wrap; gap: 8px; }
+.sk span, .sk button { font-size: 15px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
+.sk button { cursor: pointer; font-weight: 600; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); transition: background .2s, color .2s, transform .2s var(--ease); }
+.sk button:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+.edu { display: grid; gap: 22px; }
+.edu .sub { color: var(--muted); font-size: 16px; }
+.edu p { margin-top: 8px; font-size: 16px; }
+.course { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.course span { font-size: 14px; padding: 3px 10px; border-radius: 6px; background: var(--soft); }
+.course span.new { background: color-mix(in srgb, var(--honey) 30%, var(--soft)); }
+.awards { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.awards li { display: flex; gap: 10px; align-items: baseline; }
+.awards li::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 2px; background: var(--honey); transform: rotate(45deg) translateY(-2px); }
+
+/* ---------- Contact ---------- */
+.contact { margin-top: 72px; background: var(--band); color: var(--band-ink); }
+.contact .wrap { padding-block: 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: center; }
+.contact h2 { color: var(--band-ink); margin-bottom: 8px; }
+.contact p { color: var(--band-muted); max-width: 34em; }
+.contact .cta { justify-content: flex-end; }
+footer { background: var(--band); color: var(--band-muted); font-size: 14px; border-top: 1px solid rgba(243, 241, 232, .15); }
+footer .wrap { padding-block: 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+
+.top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 30; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s var(--ease); box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .5); }
+.top.show { opacity: 1; transform: none; pointer-events: auto; }
+.top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 44px 28px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid, .two { grid-template-columns: minmax(0, 1fr); }
+  .dlg-body { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .steps li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 14px; }
+  .steps .icon { grid-row: span 2; margin: 0; }
+  .steps::before, .steps::after { top: 26px; bottom: 26px; left: 25px; right: auto; width: 2px; height: auto; }
+  .steps::after { transform-origin: top; transform: scaleY(0); }
+  .play .steps::after { transform: scaleY(1); }
+  .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+  .contact .cta { justify-content: flex-start; }
+  .nav-name { display: none; }
+}
+@media (max-width: 560px) {
+  dialog { width: 100%; max-width: 100%; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; }
+  .face-row { grid-template-columns: minmax(0, 1fr); }
+  .bar { grid-template-columns: 7.5em minmax(0, 1fr) 3.2em; }
+  summary { grid-template-columns: minmax(0, 1fr); }
+  summary .when, summary .kind { grid-column: 1; grid-row: auto; justify-self: start; }
+  .controls { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .rise, .js .reveal { opacity: 1; transform: none; }
+}
+:root, :root[data-theme=light], :root[data-theme=dark] { color-scheme: light;
+  --bg: #fffaf6; --ink: #1b2326; --muted: #5c676a; --line: #ecdfd5; --soft: #f8ede4; --accent: #0e5560; --on-accent: #ffffff;
+  --band: #0e3b43; --band-ink: #f2f7f6; --band-muted: #a9c3c4; --honey: #ff8a66; --hi: #ff8a66; }
+:root{--serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;} .card{background:#fff}
+.band { position: relative; overflow: hidden; }
+.fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.band > .wrap { position: relative; z-index: 1; }
+.hero { padding-block: 64px 44px; align-items: center; }
+.side { justify-items: center; }
+.me { flex-direction: column; text-align: center; gap: 10px; }
+.me-links { justify-items: center; grid-auto-flow: column; gap: 18px; }
+.status { justify-content: center; text-align: left; max-width: 340px; }
+.orbit { --r: 140px; position: relative; width: 380px; height: 360px; display: grid; place-items: center; max-width: 100%; }
+.orbit .photo { width: 156px; height: 156px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--hi) 35%, transparent); }
+.ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: spin 48s linear infinite; }
+.ring::before { content: ""; position: absolute; left: calc(-1 * var(--r)); top: calc(-1 * var(--r)); width: calc(2 * var(--r)); height: calc(2 * var(--r)); border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--band-ink) 30%, transparent); }
+.ring > span { position: absolute; left: 0; top: 0; transform: rotate(var(--a)) translate(var(--r)) rotate(calc(-1 * var(--a))); }
+.ring b { position: absolute; transform: translate(-50%, -50%); }
+.ring button { display: block; animation: spin 48s linear infinite reverse; padding: 5px 13px; border-radius: 999px; border: 0; background: var(--hi); color: var(--band); font: 700 13.5px var(--sans); white-space: nowrap; cursor: pointer; transition: box-shadow .2s; }
+.ring button:hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--hi) 45%, transparent); }
+.orbit:hover .ring, .orbit:hover .ring button, .orbit:focus-within .ring, .orbit:focus-within .ring button { animation-play-state: paused; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.orbit-hint { font-size: 13px; color: var(--band-muted); margin-top: -6px; }
+.grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; padding: 4px 4px 18px; scrollbar-width: thin; }
+.card { flex: 0 0 min(400px, 86%); scroll-snap-align: start; border-radius: 20px; }
+.card .art { height: 210px; }
+.car-btns { display: flex; gap: 8px; }
+.car-btns button { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font-size: 20px; cursor: pointer; transition: background .2s, color .2s; }
+.car-btns button:hover { background: var(--accent); color: var(--on-accent); }
+.btn, .chip { border-radius: 14px; }
+.btn.honey { background: var(--hi); color: var(--band); }
+details, dialog, .viz { border-radius: 18px; }
+.contact { border-radius: 36px 36px 0 0; }
+.contact .btn.honey { background: var(--hi); color: var(--band); }
+.tagline { line-height: 1.5; } .rot { height: 1.5em; line-height: 1.5; vertical-align: top; padding-bottom: .1em; box-sizing: content-box; color: var(--hi); }
+.status i { background: var(--hi); }
+@media (max-width: 480px) { .orbit { --r: 118px; width: 100%; height: 310px; } .orbit .photo { width: 130px; height: 130px; } .ring button { font-size: 12.5px; padding: 4px 10px; } }
+</style>
+</head>
+<body>
+
+<header class="band" id="top">
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <div class="wrap hero">
+    <div>
+      <h1 class="rise">Joshua Streat</h1>
+      <p class="tagline rise d1">Computer engineer working on <span class="rot" id="rot"><span class="on">machine learning</span><span>computer vision</span><span>image processing</span><span>embedded systems</span></span></p>
+      <p class="intro rise d2">I’m a computer engineering student at Virginia Tech, class of 2027, concentrating in machine learning. Right now I’m on the ML subteam of BeeDance, my senior design project, decoding honeybee waggle dances from hive video.</p>
+      <div class="cta rise d3">
+        <a class="btn honey" href="#projects">See my projects <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="side rise d4">
+      <div class="me">
+        <div class="photo" id="photo"><img src="images/headshot.jpg" alt="Joshua Streat" width="360" height="360"></div>
+        <div class="me-links">
+          <a class="plain" href="https://linkedin.com/in/joshua-streat" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="plain" href="https://github.com/JStreat05" target="_blank" rel="noopener">GitHub</a>
+          <span>Chesapeake, VA</span>
+        </div>
+      </div>
+      <p class="status"><i aria-hidden="true"></i><span><b>Now</b> training the bee detector for BeeDance, my senior design project</span></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts reveal" id="facts">
+      <div><b data-to="3.52" data-dec="2">3.52</b><span>GPA, Virginia Tech</span></div>
+      <div><b data-to="4" data-dec="0">4</b><span>ML and vision projects</span></div>
+      <div><b data-to="5" data-dec="0">5</b><span>semesters on the Dean’s List</span></div>
+      <div><b data-to="6" data-dec="0">6</b><span>programming languages</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wrap">
+    <div class="nav-links" id="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <span class="nav-ink" id="nav-ink" aria-hidden="true"></span>
+    </div>
+    <a class="nav-name" href="#top">Joshua Streat</a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</nav>
+
+<main>
+  <section class="sec wrap" id="projects">
+    <div class="sec-head">
+      <h2 class="reveal">Projects</h2>
+      <p class="reveal">Open any project to see how it works and try its demo.</p>
+    </div>
+    <div class="chips reveal" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec wrap" id="experience">
+    <div class="sec-head">
+      <h2 class="reveal">Experience and leadership</h2>
+      <p class="reveal">Click a role for the details.</p>
+    </div>
+    <ol class="tl" id="tl">
+      <span class="tl-fill" id="tl-fill" aria-hidden="true"></span>
+      <li class="reveal"><details>
+        <summary><h3>Alpha Phi Alpha Fraternity, Inc.</h3><span class="when">Nov 2025 – present</span><span class="org">Theta Iota Chapter, Virginia Tech</span><span class="kind">Leadership</span></summary>
+        <div class="det"><ul>
+          <li>Director of Educational Activities, supporting brothers’ academics and hosting educational events.</li>
+          <li>Previously Associate Editor of the Sphinx, producing the chapter’s monthly newsletter in Canva.</li>
+          <li>Previously Historian, organizing chapter records into a structured OneDrive system.</li>
+        </ul></div>
+      </details></li>
+      <li class="reveal"><details open>
+        <summary><h3>Electrical Engineering Intern</h3><span class="when">Jun – Aug 2025</span><span class="org">Dominion Energy, Mineral, VA</span><span class="kind">Work</span></summary>
+        <div class="det"><ul>
+          <li>Checked design change documents and electrical schematics for compatibility across digital and analog control systems.</li>
+          <li>Reviewed logic and automation sequences for power distribution control equipment.</li>
+          <li>Worked with engineers on system reliability, monitoring, and data acquisition.</li>
+          <li>Presented my system integration findings to a team of 10 engineers at the end of the summer.</li>
+        </ul></div>
+      </details></li>
+      <li class="reveal"><details>
+        <summary><h3>Student Leader (Resident Advisor)</h3><span class="when">Aug 2024 – present</span><span class="org">Virginia Tech</span><span class="kind">Leadership</span></summary>
+        <div class="det"><ul><li>Mentor and support more than 220 undergraduate residents.</li></ul></div>
+      </details></li>
+      <li class="reveal"><details>
+        <summary><h3>Engineering Peer Mentor</h3><span class="when">Aug 2024 – May 2025</span><span class="org">Virginia Tech, Black Engineering Support Team</span><span class="kind">Work</span></summary>
+        <div class="det"><ul><li>Guided two mentees through their academic and professional development.</li></ul></div>
+      </details></li>
+      <li class="reveal"><details>
+        <summary><h3>National Society of Black Engineers</h3><span class="when">Apr 2024 – May 2025</span><span class="org">Co-PR Chair, Virginia Tech</span><span class="kind">Leadership</span></summary>
+        <div class="det"><ul><li>Designed social media content that reached over 23,000 accounts in three months.</li></ul></div>
+      </details></li>
+    </ol>
+  </section>
+
+  <section class="sec wrap" id="skills">
+    <div class="sec-head">
+      <h2 class="reveal">Skills and education</h2>
+      <p class="reveal">Click a highlighted skill to see the projects that use it.</p>
+    </div>
+    <div class="two">
+      <div class="skillset reveal" id="skillset">
+        <div><h4>Languages</h4><div class="sk" data-list="Python, C++, C, Verilog, R, MATLAB, Arduino"></div></div>
+        <div><h4>ML and vision</h4><div class="sk" data-list="PyTorch, TensorFlow, scikit-learn, NumPy, SciPy, OpenCV, MediaPipe, YOLOv8, MLflow"></div></div>
+        <div><h4>Hardware and design</h4><div class="sk" data-list="Circuit design and building, Embedded systems, LTSpice, AutoCAD Inventor, SolidWorks"></div></div>
+        <div><h4>Other</h4><div class="sk" data-list="Technical writing, Office 365"></div></div>
+      </div>
+      <div class="edu reveal">
+        <div>
+          <h3>Virginia Tech</h3>
+          <div class="sub">B.S. Computer Engineering, Machine Learning concentration · GPA 3.52 · May 2027</div>
+          <div class="course">
+            <span class="new">Computer Vision</span><span class="new">Digital Image Processing</span><span class="new">Senior Design Project</span>
+            <span>Machine Learning</span><span>AI &amp; Engineering Applications</span><span>Data Structures &amp; Algorithms</span><span>Probability &amp; Statistics</span><span>Computer Architecture</span><span>Embedded Systems</span>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px">Awards</h3>
+          <ul class="awards">
+            <li>Virginia Tech Pamplin Leadership Award</li>
+            <li>CEED Outstanding Student Award</li>
+            <li>Virginia Tech Tidewater Alumni Association Award</li>
+            <li>Dean’s List, Fall 2023, Spring 2024, Spring 2025, Spring 2026, and Fall 2026</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Contact</h2>
+      <p>I’m looking for roles in machine learning and computer vision. Email is the fastest way to reach me.</p>
+    </div>
+    <div class="cta reveal">
+      <button class="btn honey" type="button" id="copy-email" data-copy="joshstreat@gmail.com">joshstreat@gmail.com</button>
+      <a class="btn ghost" href="https://linkedin.com/in/joshua-streat" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/JStreat05" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Joshua Streat · Chesapeake, VA</div></footer>
+
+<button class="top" id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-bar">
+    <h3 id="dlg-title"></h3>
+    <div class="dlg-nav">
+      <button class="icon-btn" type="button" id="dlg-prev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="icon-btn" type="button" id="dlg-next" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="icon-btn" type="button" id="dlg-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<!-- Demo panels, moved into the project view when it opens -->
+<div class="demos" id="demos">
+  <div class="viz" id="demo-beedance">
+    <div class="viz-title">Try it: how a waggle dance points to food</div>
+    <div class="stage">
+      <svg id="dance" viewBox="0 0 400 400" role="img" aria-label="A honeybee doing a waggle dance on the comb. The angle of its straight run shows the direction of food relative to the sun.">
+        <defs>
+          <pattern id="comb" width="24" height="41.57" patternUnits="userSpaceOnUse">
+            <path d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z M12 27.71 L12 41.57 M0 20.78 L-12 27.71 M24 20.78 L36 27.71" fill="none" stroke="#4a3a22" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="400" fill="#2a2116"/>
+        <rect width="400" height="400" fill="url(#comb)" opacity=".8"/>
+        <g fill="#f3f1e8" font-family="Source Sans 3, sans-serif" font-size="14">
+          <line x1="200" y1="58" x2="200" y2="22" stroke="#f3f1e8" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path d="M200 14 l-6 10 h12 z"/>
+          <text x="210" y="28">up = toward the sun</text>
+        </g>
+        <path id="angle-arc" fill="none" stroke="#f2b33d" stroke-width="1.5" opacity=".7"/>
+        <path id="run" stroke="#f2b33d" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+        <path id="trail" fill="none" stroke="#f2b33d" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".55"/>
+        <text x="200" y="388" text-anchor="middle" fill="#b9a77f" font-family="Source Sans 3, sans-serif" font-size="13">solid = waggle run, dotted = return loops</text>
+        <g id="bee">
+          <ellipse cx="0" cy="-2" rx="9" ry="6" fill="#e8eef2" opacity=".55" transform="translate(-7 0) rotate(-25)"/>
+          <ellipse cx="0" cy="-2" rx="9" ry="6" fill="#e8eef2" opacity=".55" transform="translate(7 0) rotate(25)"/>
+          <ellipse cx="0" cy="6" rx="7" ry="11" fill="#f2b33d"/>
+          <path d="M-6.6 3 h13.2 M-6.8 8 h13.6 M-5.4 13 h10.8" stroke="#2a2116" stroke-width="2.6"/>
+          <circle cx="0" cy="-8" r="5" fill="#3a2e1d"/>
+          <circle cx="0" cy="-14" r="4.5" fill="#3a2e1d"/>
+        </g>
+      </svg>
+    </div>
+    <div class="controls">
+      <label>Food direction <output id="o-angle">153°</output><input type="range" id="angle" min="-180" max="180" step="1" value="153"></label>
+      <label>Distance <output id="o-dist">1.5 km</output><input type="range" id="dist" min="0.2" max="4" step="0.1" value="1.5"></label>
+    </div>
+    <p class="note" id="readout"></p>
+  </div>
+
+  <div class="viz dlg-wide" id="demo-beedance-pipe">
+    <div class="viz-title">How BeeDance works</div>
+    <ol class="steps">
+      <li><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2.5v9L17 14"/></svg></div><h4>Film the comb</h4><p>Video of the hive frame where foragers dance.</p></li>
+      <li><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="10" cy="10" r="1.6"/><circle cx="14.5" cy="14.5" r="1.6"/><path d="M11.2 11.2l2.1 2.1"/></svg></div><h4>Find the dancers</h4><p>A YOLOv8-pose model marks each bee’s head and tail, and a waggle detector flags the runs.</p></li>
+      <li><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 4v8"/><path d="M12 12l5.5 5.5"/><path d="M12 7.5a4.5 4.5 0 0 1 3.2 7.7"/><circle cx="12" cy="12" r="1.2"/></svg></div><h4>Measure each run</h4><p>Its angle from vertical and how long it lasts.</p></li>
+      <li><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></div><h4>Read the message</h4><p>Angle means direction from the sun, duration means distance.</p></li>
+    </ol>
+  </div>
+
+  <div class="viz" id="demo-fer">
+    <div class="viz-title">The avatar mirrors five expressions</div>
+    <div class="face-row">
+      <svg class="face" viewBox="-60 -60 120 120" role="img" aria-label="Cartoon avatar face">
+        <circle r="52" fill="#f2b33d"/>
+        <path id="brow-l" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path id="brow-r" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <ellipse id="eye-l" cx="-20" cy="-8" rx="5" ry="6" fill="#2a2116"/>
+        <ellipse id="eye-r" cx="20" cy="-8" rx="5" ry="6" fill="#2a2116"/>
+        <path id="mouth" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div>
+        <div class="moods" id="moods" role="group" aria-label="Pick an expression"></div>
+        <p class="note" style="margin-top:8px">The real app predicts this from your face, then smooths it with a 3-frame vote.</p>
+      </div>
+    </div>
+    <div class="viz-title">Training strategy vs. test accuracy</div>
+    <div class="bars">
+      <div class="bar"><span>Full fine-tune</span><div class="track"><div class="fill hi" style="--w:74.3%"></div></div><b>74.3%</b></div>
+      <div class="bar"><span>Last 4 stages</span><div class="track"><div class="fill" style="--w:67.9%"></div></div><b>67.9%</b></div>
+      <div class="bar"><span>CNN from scratch</span><div class="track"><div class="fill" style="--w:62.7%"></div></div><b>62.7%</b></div>
+      <div class="bar"><span>Output layer only</span><div class="track"><div class="fill" style="--w:48.9%"></div></div><b>48.9%</b></div>
+    </div>
+  </div>
+
+  <div class="viz" id="demo-secret">
+    <div class="viz-title">Try it: each 8×8 block carries one bit</div>
+    <label class="msg">Your message<input id="msg" type="text" maxlength="16" value="meet at noon" autocomplete="off" spellcheck="false"></label>
+    <div class="blocks" id="blocks" aria-hidden="true"></div>
+    <p class="note" id="blocks-note"></p>
+    <div class="viz-title">Bit errors after JPEG compression (quality 50–90)</div>
+    <div class="bars">
+      <div class="bar"><span>LSB baseline</span><div class="track"><div class="fill" style="--w:100%"></div></div><b>~50%</b></div>
+      <div class="bar"><span>DCT (mine)</span><div class="track"><div class="fill hi" style="--w:1%"></div></div><b>≤0.3%</b></div>
+    </div>
+    <p class="note">50% is chance: the LSB message is gone.</p>
+  </div>
+
+  <div class="viz" id="demo-tumor">
+    <div class="viz-title">Results</div>
+    <div class="nums">
+      <div><b>82.25%</b>test accuracy, tuned SVM</div>
+      <div><b>2.47×</b>the baseline</div>
+      <div><b>80.0%</b>on an outside GEO cohort</div>
+    </div>
+    <div class="viz-title">From 335,000 features to 500</div>
+    <div class="bars">
+      <div class="bar"><span>Raw features</span><div class="track"><div class="fill" style="--w:100%"></div></div><b>335K</b></div>
+      <div class="bar"><span>After selection</span><div class="track"><div class="fill hi" style="--w:2%"></div></div><b>500</b></div>
+    </div>
+    <p class="note">768 patients from TCGA, then checked on an independent GEO cohort.</p>
+  </div>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+  /* ---------- Project data ---------- */
+  const projects = [
+    {
+      id: 'beedance', title: 'BeeDance', when: '2026 – present', role: 'Senior Design project, ML subteam',
+      cats: ['Computer vision', 'Machine learning'], tech: ['Python', 'PyTorch', 'YOLOv8', 'MLflow'],
+      blurb: 'Reading honeybee waggle dances from hive video, so researchers don’t decode them by hand.',
+      stat: ['100%', 'of validation dance runs detected'], art: 'bee',
+      body: `<p>Honeybees tell each other where food is by dancing. The angle of the straight “waggle run” gives the direction relative to the sun, and its length gives the distance. BeeDance measures those runs from video so researchers don’t have to decode them frame by frame.</p>
+        <ul>
+          <li>I own detector training and evaluation, using a YOLOv8-pose model that finds each bee’s head and tail. It’s trained in stages, first on public data and then on our own hive footage.</li>
+          <li>Reproduced the DeepWDT waggle-dance detector on an RTX 4060 laptop (8 GB). After 20 epochs it detected every dance run in the validation set.</li>
+          <li>Ran it zero-shot on our Blacksburg hive footage and tuned the scale so it picks out real dancers. We have 187 labeled dance clips so far.</li>
+        </ul>`,
+      demos: ['demo-beedance', 'demo-beedance-pipe']
+    },
+    {
+      id: 'facial-expressions', title: 'Facial expression recognition', when: '', role: 'Team of three, model and training',
+      cats: ['Computer vision', 'Machine learning'], tech: ['Python', 'PyTorch', 'MobileNetV2', 'MediaPipe', 'OpenCV'],
+      blurb: 'A webcam app that reads your expression and drives a cartoon avatar in real time.',
+      stat: ['74.3%', 'accuracy on the FER-2013 test set'], art: 'face',
+      repo: 'https://github.com/JStreat05/facial-expression-avatar',
+      body: `<p>A webcam app that finds your face, classifies the expression as happy, sad, angry, surprised or neutral, and drives a cartoon avatar that mirrors it in real time on a laptop CPU.</p>
+        <ul>
+          <li>I owned the model work: a MobileNetV2 trained on Colab GPUs, the fine-tuning comparison, and the input-size and augmentation experiments.</li>
+          <li>74.3% accuracy on the FER-2013 test set (macro F1 0.733), against 20% for random guessing, and 64% on webcam video of our team.</li>
+          <li>Runs at 21–31 FPS on a laptop CPU with a 0.40 s average reaction delay.</li>
+          <li>Fine-tuning the whole network beat partial fine-tuning by 6.4 points. FER-2013’s small grayscale faces are far from ImageNet photos, so even the early filters gain from adapting.</li>
+        </ul>`,
+      demos: ['demo-fer']
+    },
+    {
+      id: 'secret-messages', title: 'Secret messages in images', when: '', role: 'Team of two, embedding and robustness',
+      cats: ['Image processing'], tech: ['Python', 'NumPy', 'SciPy', 'OpenCV', 'pytest'],
+      blurb: 'Hiding text inside photos so it survives JPEG compression, cropping and an Instagram upload.',
+      stat: ['≤0.3%', 'bit errors after JPEG compression'], art: 'blocks',
+      repo: 'https://github.com/JStreat05/image-steganography',
+      body: `<p>Hides a text message inside a photo so that it survives JPEG compression, cropping, and even an Instagram upload.</p>
+        <ul>
+          <li>I built the frequency-domain (DCT) embedding. It hides one bit in each 8×8 block by ordering two mid-frequency coefficients, the same ones JPEG keeps.</li>
+          <li>Added a crop-tolerant header and Hamming(7,4) and repetition error correction, then ran the robustness and embedding-strength experiments.</li>
+          <li>After JPEG at quality 50–90, DCT kept bit errors at or below 0.3% at 43 dB PSNR, while the LSB baseline fell to chance. At strength 40, a message came back from an Instagram upload and download with zero bit errors.</li>
+          <li>Error correction helped less than expected, because JPEG errors arrive as a sharp cliff rather than scattered flips. Embedding strength was the main lever.</li>
+        </ul>`,
+      demos: ['demo-secret']
+    },
+    {
+      id: 'tumor-metabolism', title: 'Predicting tumor metabolic state', when: '', role: 'Co-developed with a partner',
+      cats: ['Machine learning'], tech: ['Python', 'scikit-learn', 'SVM', 'TCGA', 'GEO'],
+      blurb: 'Classifying breast cancer metabolic states from multi-omic patient data.',
+      stat: ['82.25%', 'test accuracy, 2.47× the baseline'], art: 'bars',
+      repo: 'https://github.com/escastaneda/tumor-metabolic-state-ml',
+      body: `<p>A supervised pipeline that classifies breast cancer metabolic states from TCGA multi-omic data for 768 patients, cutting 335,000 features down to 500.</p>
+        <ul>
+          <li>A tuned SVM reached 82.25% test accuracy, 2.47 times the baseline.</li>
+          <li>It held 80.0% accuracy on an independent GEO cohort, so it generalizes beyond the data it was trained on.</li>
+        </ul>`,
+      demos: ['demo-tumor']
+    }
+  ];
+
+  /* ---------- Card art ---------- */
+  const arts = {
+    bee: `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice"><defs><pattern id="comb2" width="24" height="41.57" patternUnits="userSpaceOnUse"><path d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z M12 27.71 L12 41.57 M0 20.78 L-12 27.71 M24 20.78 L36 27.71" fill="none" stroke="#4a3a22" stroke-width="1.2"/></pattern></defs><rect width="400" height="180" fill="#2a2116"/><rect width="400" height="180" fill="url(#comb2)" opacity=".8"/>
+      <path d="M170 60 L230 120 C260 150 290 90 230 60 C200 45 180 50 170 60 M170 60 L230 120 C200 150 140 120 150 80" fill="none" stroke="#f2b33d" stroke-width="2" stroke-dasharray="2 5" opacity=".7"/>
+      <g transform="translate(200 90) rotate(135) scale(1.8)"><g class="wig"><ellipse cx="-7" cy="-2" rx="9" ry="6" fill="#e8eef2" opacity=".55"/><ellipse cx="7" cy="-2" rx="9" ry="6" fill="#e8eef2" opacity=".55"/><ellipse cx="0" cy="6" rx="7" ry="11" fill="#f2b33d"/><path d="M-6.6 3 h13.2 M-6.8 8 h13.6 M-5.4 13 h10.8" stroke="#2a2116" stroke-width="2.6"/><circle cx="0" cy="-8" r="5" fill="#3a2e1d"/><circle cx="0" cy="-14" r="4.5" fill="#3a2e1d"/></g></g></svg>`,
+    face: `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice"><rect width="400" height="180" fill="#0e3b43"/>
+      ${[60, 140, 260, 340].map((x, i) => `<rect x="${x - 26}" y="${i % 2 ? 40 : 96}" width="52" height="52" rx="6" fill="none" stroke="#b9c9bd" stroke-opacity=".35" stroke-dasharray="4 4"/>`).join('')}
+      <g transform="translate(200 90)"><circle r="56" fill="#f2b33d"/><ellipse cx="-20" cy="-10" rx="5.5" ry="7" fill="#2a2116"/><ellipse cx="20" cy="-10" rx="5.5" ry="7" fill="#2a2116"/>
+      <g class="m1"><path d="M-30 -26 L-12 -26 M12 -26 L30 -26 M-15 22 Q0 22 15 22" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+      <g class="m2"><path d="M-30 -30 L-12 -30 M12 -30 L30 -30 M-20 16 Q0 38 20 16" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/></g></g>
+      <rect x="138" y="28" width="124" height="124" rx="8" fill="none" stroke="#f3f1e8" stroke-width="2"/><text x="146" y="146" fill="#f3f1e8" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">happy</text></svg>`,
+    blocks: (() => {
+      const bits = '0110110101100101011001010111010000100000011000010111010000100000';
+      let r = '';
+      for (let i = 0; i < 64; i++) { const x = 40 + (i % 16) * 20, y = 10 + Math.floor(i / 16) * 20; r += `<rect class="bit" x="${x}" y="${y + 30}" width="16" height="16" rx="2" fill="${bits[i] === '1' ? '#f2b33d' : 'rgba(255,255,255,.18)'}" style="transition-delay:${(i % 16) * 20}ms"/>`; }
+      return `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8f6a"/><stop offset=".45" stop-color="#c9b27a"/><stop offset="1" stop-color="#8a6a4a"/></linearGradient></defs><rect width="400" height="180" fill="url(#g1)"/>${r}<text x="40" y="150" fill="#2a2116" font-family="Source Sans 3, sans-serif" font-size="14" font-weight="600">“meet at …” → one bit per 8×8 block</text></svg>`;
+    })(),
+    bars: `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice"><rect width="400" height="180" fill="#e9eee7"/>
+      ${[[70, 41, '#9aa59a'], [150, 100, '#1f5a3f'], [230, 98, '#2f6e50'], [310, 82, '#3f8a63']].map(([x, h, c], i) => `<rect class="grow auto" x="${x - 26}" y="${150 - h}" width="52" height="${h}" rx="4" fill="${c}" style="transition-delay:${i * 90}ms"/>`).join('')}
+      <line x1="30" y1="150" x2="370" y2="150" stroke="#63635e"/>
+      <g font-family="Source Sans 3, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle"><text x="70" y="168">baseline</text><text x="150" y="168">test</text><text x="230" y="168">GEO</text><text x="310" y="168">features</text></g></svg>`
+  };
+
+  /* ---------- Filters and cards ---------- */
+  const grid = $('grid'), filters = $('filters');
+  const cats = ['All', ...new Set(projects.flatMap(p => p.cats))];
+  let cat = 'All', skill = null;
+
+  grid.innerHTML = projects.map(p => `
+    <button class="card reveal" type="button" data-id="${p.id}" aria-haspopup="dialog">
+      <div class="art" aria-hidden="true">${arts[p.art]}</div>
+      <div class="card-body">
+        <div class="card-top"><h3>${p.title}</h3></div>
+        <div class="role">${p.role}</div>
+        <p class="blurb">${p.blurb}</p>
+        <div class="stat"><b>${p.stat[0]}</b><span>${p.stat[1]}</span></div>
+        <div class="tags">${p.tech.map(t => `<span data-t="${esc(t)}">${t}</span>`).join('')}</div>
+        <span class="open">Open project <i>→</i></span>
+      </div>
+    </button>`).join('');
+  const cards = [...grid.children];
+
+  const drawFilters = () => {
+    filters.innerHTML = cats.map(c => `<button class="chip" type="button" data-c="${c}" aria-pressed="${!skill && c === cat}">${c}</button>`).join('')
+      + (skill ? `<button class="chip" type="button" data-clear aria-pressed="true">Uses ${esc(skill)} <span class="x" aria-hidden="true">×</span><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">clear</span></button>` : '');
+  };
+  const applyFilter = () => {
+    drawFilters();
+    cards.forEach(card => {
+      const p = projects.find(x => x.id === card.dataset.id);
+      const show = skill ? p.tech.includes(skill) : cat === 'All' || p.cats.includes(cat);
+      card.querySelectorAll('.tags span').forEach(s => s.classList.toggle('hit', !!skill && s.dataset.t === skill));
+      if (show && card.hidden) {
+        card.hidden = false; card.classList.add('out');
+        requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('out')));
+      } else if (!show && !card.hidden) {
+        card.classList.add('out');
+        setTimeout(() => { if (card.classList.contains('out')) card.hidden = true; }, still.matches ? 0 : 260);
+      }
+    });
+  };
+  filters.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.clear !== undefined) { skill = null; cat = 'All'; } else { cat = b.dataset.c; skill = null; }
+    applyFilter();
+  });
+  applyFilter();
+
+  /* ---------- Skills that link to projects ---------- */
+  document.querySelectorAll('.sk').forEach(box => {
+    box.innerHTML = box.dataset.list.split(', ').map(s => {
+      const n = projects.filter(p => p.tech.includes(s)).length;
+      return n ? `<button type="button" data-s="${esc(s)}" title="Show projects that use ${esc(s)}">${s}</button>` : `<span>${s}</span>`;
+    }).join('');
+  });
+  $('skillset').addEventListener('click', e => {
+    const b = e.target.closest('button[data-s]'); if (!b) return;
+    skill = b.dataset.s; applyFilter();
+    $('projects').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- Project dialog ---------- */
+  const dlg = $('dlg'), body = $('dlg-body'), demos = $('demos');
+  let cur = -1;
+  const park = () => [...body.querySelectorAll('.viz')].forEach(v => { v.classList.remove('play'); demos.appendChild(v); });
+  const openProject = (i, push) => {
+    park();
+    cur = (i + projects.length) % projects.length;
+    const p = projects[cur];
+    $('dlg-title').textContent = p.title;
+    body.innerHTML = `<div class="dlg-text"><div class="role">${p.role}${p.when ? ' · ' + p.when : ''}</div>${p.body}
+      <div class="tech">${p.tech.join(', ')}</div>${p.repo ? `<a class="repo" href="${p.repo}" target="_blank" rel="noopener">Code on GitHub →</a>` : ''}</div>`;
+    p.demos.forEach(id => body.appendChild($(id)));
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    setTimeout(() => body.querySelectorAll('.viz').forEach(v => v.classList.add('play')), 120);
+    if (push !== false) history.replaceState(null, '', '#' + p.id);
+    danceCheck();
+  };
+  const closeProject = () => { if (dlg.open) dlg.close(); };
+  dlg.addEventListener('close', () => { park(); cur = -1; history.replaceState(null, '', location.pathname + location.search); danceCheck(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeProject(); });
+  $('dlg-close').addEventListener('click', closeProject);
+  $('dlg-prev').addEventListener('click', () => openProject(cur - 1));
+  $('dlg-next').addEventListener('click', () => openProject(cur + 1));
+  dlg.addEventListener('keydown', e => {
+    if (e.target.matches('input')) return;
+    if (e.key === 'ArrowRight') openProject(cur + 1);
+    if (e.key === 'ArrowLeft') openProject(cur - 1);
+  });
+  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProject(projects.findIndex(p => p.id === c.dataset.id)); });
+  const fromHash = () => { const i = projects.findIndex(p => p.id === location.hash.slice(1)); if (i >= 0) openProject(i, false); };
+  addEventListener('hashchange', fromHash);
+
+  /* ---------- Email copy ---------- */
+  const btn = $('copy-email');
+  btn.addEventListener('click', () => {
+    const text = btn.dataset.copy;
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied to clipboard';
+      setTimeout(() => { btn.textContent = text; }, 1600);
+    }, () => {});
+  });
+
+  /* ---------- Rotating word ---------- */
+  const words = [...$('rot').children];
+  let wi = 0;
+  setInterval(() => {
+    if (still.matches || document.hidden) return;
+    const w = words[wi]; wi = (wi + 1) % words.length;
+    w.classList.add('out'); w.classList.remove('on');
+    words[wi].classList.remove('out'); words[wi].classList.add('on');
+    setTimeout(() => w.classList.remove('out'), 650);
+  }, 2600);
+
+  /* ---------- Count-up ---------- */
+  const countUp = el => {
+    const to = +el.dataset.to, dec = +el.dataset.dec, suf = el.dataset.suf || '', t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / 1300), e = 1 - (1 - k) ** 3;
+      el.textContent = (to * e).toFixed(dec) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* ---------- Scroll reveal ---------- */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('seen');
+      if (!still.matches) en.target.querySelectorAll('[data-to]').forEach(countUp);
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    if (el.classList.contains('card')) el.style.transitionDelay = (i % 2) * 90 + 'ms';
+    io ? io.observe(el) : el.classList.add('seen');
+  });
+
+  /* ---------- Nav: scrollspy, ink, progress, timeline, back to top ---------- */
+  const nav = $('nav'), links = [...$('nav-links').querySelectorAll('a')], ink = $('nav-ink');
+  const secs = links.map(a => $(a.getAttribute('href').slice(1)));
+  const tl = $('tl'), tlFill = $('tl-fill'), tlItems = [...tl.children].filter(x => x.tagName === 'LI');
+  let active = null, ticking = false;
+  const setInk = a => {
+    if (!a) { ink.style.width = '0'; return; }
+    const first = a === links[0];
+    ink.style.width = a.offsetWidth - (first ? 12 : 24) + 'px';
+    ink.style.transform = `translateX(${a.offsetLeft + (first ? 0 : 12)}px)`;
+  };
+  const onScroll = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+    $('progress').style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    nav.classList.toggle('stuck', nav.getBoundingClientRect().top <= 0 && y > 50);
+    $('to-top').classList.toggle('show', y > vh * 0.9);
+    let a = null;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.4) a = links[i]; });
+    if (y >= max - 4) a = links[links.length - 1];
+    if (a !== active) { active = a; links.forEach(l => l.classList.toggle('on', l === a)); setInk(a); }
+    const r = tl.getBoundingClientRect(), mid = vh * 0.6;
+    const k = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+    tlFill.style.transform = `scaleY(${k})`;
+    tlItems.forEach(li => li.classList.toggle('lit', li.getBoundingClientRect().top + 22 < mid));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', () => { setInk(active); onScroll(); });
+  document.fonts?.ready.then(() => setInk(active));
+  $('to-top').addEventListener('click', () => scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }));
+
+  /* ---------- Avatar expressions ---------- */
+  const moods = {
+    happy:     { m: 'M-18 16 Q0 34 18 16', bl: 'M-30 -24 L-12 -24', br: 'M12 -24 L30 -24', ry: 6 },
+    sad:       { m: 'M-16 26 Q0 12 16 26', bl: 'M-30 -18 L-12 -26', br: 'M12 -26 L30 -18', ry: 6 },
+    angry:     { m: 'M-15 22 Q0 16 15 22', bl: 'M-30 -28 L-12 -18', br: 'M12 -18 L30 -28', ry: 4 },
+    surprised: { m: 'M-8 20 Q0 36 8 20 Q0 4 -8 20', bl: 'M-30 -32 L-12 -32', br: 'M12 -32 L30 -32', ry: 8 },
+    neutral:   { m: 'M-14 20 Q0 20 14 20', bl: 'M-30 -22 L-12 -22', br: 'M12 -22 L30 -22', ry: 6 }
+  };
+  const moodBox = $('moods'), names = Object.keys(moods);
+  moodBox.innerHTML = names.map(n => `<button class="chip" type="button" data-m="${n}" aria-pressed="false">${n[0].toUpperCase() + n.slice(1)}</button>`).join('');
+  const setMood = n => {
+    const m = moods[n];
+    $('mouth').setAttribute('d', m.m); $('brow-l').setAttribute('d', m.bl); $('brow-r').setAttribute('d', m.br);
+    $('eye-l').setAttribute('ry', m.ry); $('eye-r').setAttribute('ry', m.ry);
+    moodBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === n));
+  };
+  let mi = 0, autoMood = true;
+  moodBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; autoMood = false; setMood(b.dataset.m); });
+  setMood('happy');
+  setInterval(() => { if (!autoMood || still.matches || document.hidden || !dlg.open) return; mi = (mi + 1) % names.length; setMood(names[mi]); }, 2000);
+
+  /* ---------- Message bits ---------- */
+  const blocks = $('blocks'), msg = $('msg'), CELLS = 128;
+  blocks.innerHTML = '<i></i>'.repeat(CELLS);
+  const cells = [...blocks.children];
+  const drawBits = () => {
+    const bytes = new TextEncoder().encode(msg.value);
+    const bits = [...bytes].flatMap(b => [7, 6, 5, 4, 3, 2, 1, 0].map(i => (b >> i) & 1)).slice(0, CELLS);
+    cells.forEach((c, i) => { c.className = i < bits.length ? (bits[i] ? 'one' : '') : 'off'; });
+    $('blocks-note').innerHTML = bits.length
+      ? `“${esc(msg.value)}” is <b>${bits.length} bits</b>, so it needs ${bits.length} blocks. Gold blocks hold a 1. A real photo has thousands of blocks, which leaves room for a header and error correction.`
+      : 'Type something to see its bits.';
+  };
+  msg.addEventListener('input', drawBits);
+  drawBits();
+
+  /* ---------- Waggle dance ---------- */
+  const C = 200, rad = d => d * Math.PI / 180, f = n => n.toFixed(1);
+  const bee = $('bee'), angleIn = $('angle'), distIn = $('dist');
+  let angle = 153, dist = 1.5, L, dir, side, P0, P1, R, start = performance.now(), running = false;
+  const ctrl = s => [
+    [P1[0] + dir[0] * 45 + side[0] * R * s, P1[1] + dir[1] * 45 + side[1] * R * s],
+    [P0[0] - dir[0] * 45 + side[0] * R * s, P0[1] - dir[1] * 45 + side[1] * R * s]
+  ];
+  const geom = () => {
+    L = 90 + dist * 38; R = L * 0.7;
+    dir = [Math.sin(rad(angle)), -Math.cos(rad(angle))]; side = [-dir[1], dir[0]];
+    P0 = [C - dir[0] * L / 2, C - dir[1] * L / 2]; P1 = [C + dir[0] * L / 2, C + dir[1] * L / 2];
+    const loop = s => { const [a, b] = ctrl(s); return `M${f(P1[0])} ${f(P1[1])} C${f(a[0])} ${f(a[1])} ${f(b[0])} ${f(b[1])} ${f(P0[0])} ${f(P0[1])}`; };
+    $('trail').setAttribute('d', loop(1) + ' ' + loop(-1));
+    $('run').setAttribute('d', `M${f(P0[0])} ${f(P0[1])} L${f(P1[0])} ${f(P1[1])}`);
+    const r = 46, pt = a => [C + r * Math.cos(rad(a)), C + r * Math.sin(rad(a))];
+    const [x0, y0] = pt(-90), [x1, y1] = pt(-90 + angle);
+    $('angle-arc').setAttribute('d', `M${C} ${C - 70} L${C} ${C} M${f(x0)} ${f(y0)} A${r} ${r} 0 0 ${angle >= 0 ? 1 : 0} ${f(x1)} ${f(y1)}`);
+    $('o-angle').textContent = angle + '°';
+    $('o-dist').textContent = dist.toFixed(1) + ' km';
+    const a = Math.abs(angle);
+    const way = a === 0 ? 'straight up, so the food is toward the sun'
+      : a === 180 ? 'straight down, so the food is directly away from the sun'
+      : `<b>${a}° ${angle > 0 ? 'clockwise' : 'counterclockwise'}</b> from straight up, so the food is ${a}° to the ${angle > 0 ? 'right' : 'left'} of the sun`;
+    $('readout').innerHTML = `The straight run points ${way}. A longer run means a longer flight, about <b>${dist.toFixed(1)} km</b> here.`;
+  };
+  const place = (x, y, h) => bee.setAttribute('transform', `translate(${f(x)} ${f(y)}) rotate(${f(h)}) scale(1.5)`);
+  const bez = (p0, c0, c1, p1, t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * p0[k] + 3 * u * u * t * c0[k] + 3 * u * t * t * c1[k] + t * t * t * p1[k]); };
+  const frame = now => {
+    if (!running) return;
+    const wag = 0.8 + dist * 0.55, back = 1.3, cycle = wag + back;
+    let t = ((now - start) / 1000) % (2 * cycle);
+    const s = t >= cycle ? -1 : 1;
+    t %= cycle;
+    if (t < wag) {
+      const k = t / wag, w = Math.sin(t * 2 * Math.PI * 7) * 7;
+      place(P0[0] + dir[0] * L * k + side[0] * w, P0[1] + dir[1] * L * k + side[1] * w, angle + w * 3);
+    } else {
+      const k = (t - wag) / back, [c0, c1] = ctrl(s);
+      const p = bez(P1, c0, c1, P0, k), q = bez(P1, c0, c1, P0, Math.min(1, k + 0.02));
+      place(p[0], p[1], k > 0.98 ? angle : Math.atan2(q[0] - p[0], -(q[1] - p[1])) * 180 / Math.PI);
+    }
+    requestAnimationFrame(frame);
+  };
+  function danceCheck() {
+    const on = dlg.open && body.contains($('dance')) && !still.matches;
+    if (on && !running) { running = true; start = performance.now(); requestAnimationFrame(frame); }
+    if (!on) { running = false; place(C, C, angle); }
+  }
+  const update = () => { angle = +angleIn.value; dist = +distIn.value; geom(); start = performance.now(); if (!running) place(C, C, angle); };
+  angleIn.addEventListener('input', update);
+  distIn.addEventListener('input', update);
+  still.addEventListener?.('change', danceCheck);
+  geom(); place(C, C, angle);
+
+  onScroll();
+  fromHash();
+}
+</script>
+<script>
+{
+  const ph = document.getElementById('photo');
+  const o = document.createElement('div'); o.className = 'orbit';
+  const s = ['Python', 'C++', 'PyTorch', 'OpenCV', 'Verilog', 'Embedded systems'];
+  o.innerHTML = '<div class="ring">' + s.map((x, i) => `<span style="--a:${i * 60}deg"><b><button type="button" data-s="${x}" title="See where I’ve used ${x}">${x}</button></b></span>`).join('') + '</div>';
+  ph.replaceWith(o); o.appendChild(ph);
+  const hint = document.createElement('p'); hint.className = 'orbit-hint'; hint.textContent = 'Click a skill to see where I’ve used it';
+  o.after(hint);
+  o.addEventListener('click', e => {
+    const b = e.target.closest('button[data-s]'); if (!b) return;
+    const t = document.querySelector(`#skillset button[data-s="${b.dataset.s}"]`);
+    if (t) t.click(); else document.getElementById('skills').scrollIntoView({ behavior: 'smooth' });
+  });
+  const head = document.querySelector('#projects .sec-head');
+  const c = document.createElement('div'); c.className = 'car-btns';
+  c.innerHTML = '<button type="button" aria-label="Previous">←</button><button type="button" aria-label="Next">→</button>';
+  head.appendChild(c);
+  const g = document.getElementById('grid');
+  c.children[0].onclick = () => g.scrollBy({ left: -g.clientWidth * .8, behavior: 'smooth' });
+  c.children[1].onclick = () => g.scrollBy({ left: g.clientWidth * .8, behavior: 'smooth' });
+}
+
+{
+  const cv = document.getElementById('fx'), band = cv.parentElement, ctx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, mx = null, my = null, vis = true;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const HI = css('--hi'), INK = css('--band-ink');
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = band.clientWidth; H = band.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); init && init(); };
+  band.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  band.addEventListener('pointerleave', () => { mx = my = null; });
+  const loop = t => { draw(t); if (vis && !still.matches) requestAnimationFrame(loop); };
+
+  let nodes = [];
+  const init = () => { const n = Math.round(W * H / 9000); nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, p: Math.random() * 6 })); };
+  const draw = t => {
+    ctx.clearRect(0, 0, W, H);
+    for (const a of nodes) {
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1;
+      if (mx !== null) { const d = Math.hypot(a.x - mx, a.y - my); if (d < 160) { a.x += (mx - a.x) * .004; a.y += (my - a.y) * .004; } }
+    }
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 110) {
+        const near = mx !== null && Math.hypot((a.x + b.x) / 2 - mx, (a.y + b.y) / 2 - my) < 150;
+        ctx.strokeStyle = near ? HI : INK; ctx.globalAlpha = (1 - d / 110) * (near ? .9 : .18); ctx.lineWidth = near ? 1.4 : 1;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    for (const a of nodes) {
+      const near = mx !== null && Math.hypot(a.x - mx, a.y - my) < 150;
+      const pulse = 1.8 + Math.sin(t / 600 + a.p) * .6;
+      ctx.globalAlpha = near ? 1 : .45; ctx.fillStyle = near ? HI : INK;
+      ctx.beginPath(); ctx.arc(a.x, a.y, near ? pulse + 1.2 : pulse, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  new ResizeObserver(size).observe(band);
+  new IntersectionObserver(es => { const was = vis; vis = es[0].isIntersecting; if (vis && !was) requestAnimationFrame(loop); }).observe(band);
+  size(); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
