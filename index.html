@@ -718,7 +718,7 @@ summary .kind { display: none; }
       <g transform="translate(200 90)"><circle r="56" fill="#f2b33d"/><ellipse cx="-20" cy="-10" rx="5.5" ry="7" fill="#2a2116"/><ellipse cx="20" cy="-10" rx="5.5" ry="7" fill="#2a2116"/>
       <g class="m1"><path d="M-30 -26 L-12 -26 M12 -26 L30 -26 M-15 22 Q0 22 15 22" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/></g>
       <g class="m2"><path d="M-30 -30 L-12 -30 M12 -30 L30 -30 M-20 16 Q0 38 20 16" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/></g></g>
-      <rect x="138" y="28" width="124" height="124" rx="8" fill="none" stroke="#f3f1e8" stroke-width="2"/><text x="146" y="146" fill="#f3f1e8" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">happy</text></svg>`,
+      <rect x="138" y="28" width="124" height="124" rx="8" fill="none" stroke="#f3f1e8" stroke-width="2"/><g class="m1"><text x="146" y="146" fill="#f3f1e8" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">neutral</text></g><g class="m2"><text x="146" y="146" fill="#f3f1e8" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">happy</text></g></svg>`,
     blocks: (() => {
       const bits = '0110110101100101011001010111010000100000011000010111010000100000';
       let r = '';
@@ -726,9 +726,9 @@ summary .kind { display: none; }
       return `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8f6a"/><stop offset=".45" stop-color="#c9b27a"/><stop offset="1" stop-color="#8a6a4a"/></linearGradient></defs><rect width="400" height="180" fill="url(#g1)"/>${r}<text x="40" y="150" fill="#2a2116" font-family="Source Sans 3, sans-serif" font-size="14" font-weight="600">“meet at …” → one bit per 8×8 block</text></svg>`;
     })(),
     bars: `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice"><rect width="400" height="180" fill="#e9eee7"/>
-      ${[[70, 41, '#9aa59a'], [150, 100, '#1f5a3f'], [230, 98, '#2f6e50'], [310, 82, '#3f8a63']].map(([x, h, c], i) => `<rect class="grow auto" x="${x - 26}" y="${150 - h}" width="52" height="${h}" rx="4" fill="${c}" style="transition-delay:${i * 90}ms"/>`).join('')}
+      ${[[100, 43, '#9aa59a'], [200, 107, '#1f5a3f'], [300, 104, '#2f6e50']].map(([x, h, c], i) => `<rect class="grow auto" x="${x - 26}" y="${150 - h}" width="52" height="${h}" rx="4" fill="${c}" style="transition-delay:${i * 90}ms"/>`).join('')}
       <line x1="30" y1="150" x2="370" y2="150" stroke="#63635e"/>
-      <g font-family="Source Sans 3, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle"><text x="70" y="168">baseline</text><text x="150" y="168">test</text><text x="230" y="168">GEO</text><text x="310" y="168">features</text></g></svg>`
+      <g font-family="Source Sans 3, sans-serif" font-size="13" fill="#1a1a1a" text-anchor="middle"><text x="100" y="168">baseline</text><text x="200" y="168">test set</text><text x="300" y="168">GEO cohort</text></g></svg>`
   };
 
   /* ---------- Filters and cards ---------- */
