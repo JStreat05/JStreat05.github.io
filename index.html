@@ -359,6 +359,17 @@ details, dialog, .viz { border-radius: 18px; }
 .tagline { line-height: 1.5; } .rot { height: 1.5em; line-height: 1.5; vertical-align: top; padding-bottom: .1em; box-sizing: content-box; color: var(--hi); }
 .status i { background: var(--hi); }
 @media (max-width: 480px) { .orbit { --r: 118px; width: 100%; height: 310px; } .orbit .photo { width: 130px; height: 130px; } .ring button { font-size: 12.5px; padding: 4px 10px; } }
+
+/* Preview: all projects visible, grouped timeline */
+.grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible !important; padding: 4px 0 0 !important; }
+.card { flex: none !important; }
+.car-btns { display: none !important; }
+.tl > li.tl-group { margin: 26px 0 10px; }
+.tl > li.tl-group:first-of-type { margin-top: 0; }
+.tl > li.tl-group::before { top: 6px; width: 18px; height: 18px; left: -33px; border-radius: 5px; border-color: var(--accent); background: var(--bg); }
+.tl-group h3 { font-size: 15px; font-family: var(--sans); font-weight: 700; color: var(--accent); }
+summary .kind { display: none; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -429,14 +440,7 @@ details, dialog, .viz { border-radius: 18px; }
     </div>
     <ol class="tl" id="tl">
       <span class="tl-fill" id="tl-fill" aria-hidden="true"></span>
-      <li class="reveal"><details>
-        <summary><h3>Alpha Phi Alpha Fraternity, Inc.</h3><span class="when">Nov 2025 – present</span><span class="org">Theta Iota Chapter, Virginia Tech</span><span class="kind">Leadership</span></summary>
-        <div class="det"><ul>
-          <li>Director of Educational Activities, supporting brothers’ academics and hosting educational events.</li>
-          <li>Previously Associate Editor, producing the chapter’s monthly newsletter in Canva.</li>
-          <li>Previously Historian, organizing chapter records into a structured OneDrive system.</li>
-        </ul></div>
-      </details></li>
+      <li class="tl-group reveal"><h3>Work</h3></li>
       <li class="reveal"><details open>
         <summary><h3>Electrical Engineering Intern</h3><span class="when">Jun – Aug 2025</span><span class="org">Dominion Energy, Mineral, VA</span><span class="kind">Work</span></summary>
         <div class="det"><ul>
@@ -447,12 +451,21 @@ details, dialog, .viz { border-radius: 18px; }
         </ul></div>
       </details></li>
       <li class="reveal"><details>
-        <summary><h3>Student Leader (Resident Advisor)</h3><span class="when">Aug 2024 – present</span><span class="org">Virginia Tech</span><span class="kind">Leadership</span></summary>
-        <div class="det"><ul><li>Mentor and support more than 220 undergraduate residents.</li></ul></div>
-      </details></li>
-      <li class="reveal"><details>
         <summary><h3>Engineering Peer Mentor</h3><span class="when">Aug 2024 – May 2025</span><span class="org">Virginia Tech, Black Engineering Support Team</span><span class="kind">Work</span></summary>
         <div class="det"><ul><li>Guided two mentees through their academic and professional development.</li></ul></div>
+      </details></li>
+      <li class="tl-group reveal"><h3>Leadership</h3></li>
+      <li class="reveal"><details>
+        <summary><h3>Alpha Phi Alpha Fraternity, Inc.</h3><span class="when">Nov 2025 – present</span><span class="org">Theta Iota Chapter, Virginia Tech</span><span class="kind">Leadership</span></summary>
+        <div class="det"><ul>
+          <li>Director of Educational Activities, supporting brothers’ academics and hosting educational events.</li>
+          <li>Previously Associate Editor, producing the chapter’s monthly newsletter in Canva.</li>
+          <li>Previously Historian, organizing chapter records into a structured OneDrive system.</li>
+        </ul></div>
+      </details></li>
+      <li class="reveal"><details>
+        <summary><h3>Student Leader (Resident Advisor)</h3><span class="when">Aug 2024 – present</span><span class="org">Virginia Tech</span><span class="kind">Leadership</span></summary>
+        <div class="det"><ul><li>Mentor and support more than 220 undergraduate residents.</li></ul></div>
       </details></li>
       <li class="reveal"><details>
         <summary><h3>National Society of Black Engineers</h3><span class="when">Apr 2024 – May 2025</span><span class="org">Co-PR Chair, Virginia Tech</span><span class="kind">Leadership</span></summary>
