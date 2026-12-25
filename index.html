@@ -370,6 +370,60 @@ details, dialog, .viz { border-radius: 18px; }
 .tl-group h3 { font-size: 15px; font-family: var(--sans); font-weight: 700; color: var(--accent); }
 summary .kind { display: none; }
 @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Line-art graphics ---------- */
+svg text { font-family: var(--sans); }
+.art-bg { fill: var(--art-bg); }
+.comb-ln { fill: none; stroke: var(--art-line); stroke-opacity: .13; stroke-width: 1; }
+.b-leg, .b-ant { fill: none; stroke: var(--art-line); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.b-wing { fill: var(--art-line); fill-opacity: .1; stroke: var(--art-line); stroke-opacity: .7; stroke-width: .6; }
+.b-vein { fill: none; stroke: var(--art-line); stroke-opacity: .45; stroke-width: .5; }
+.b-abd { fill: var(--art-acc); stroke: var(--art-line); stroke-width: .6; }
+.b-seg { fill: none; stroke: var(--art-dark); stroke-width: 1.7; stroke-linecap: round; }
+.b-dk { fill: var(--art-dark); stroke: var(--art-line); stroke-width: .8; }
+.a-arc { fill: none; stroke: var(--art-acc); stroke-width: 1.5; opacity: .7; }
+.a-run { stroke: var(--art-acc); stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.a-trail { fill: none; stroke: var(--art-acc); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .55; }
+.a-guide { stroke: var(--art-text); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.a-text { fill: var(--art-text); }
+.a-sub { fill: var(--art-text); opacity: .6; }
+.f-head { fill: var(--art-line); fill-opacity: .05; stroke: var(--art-line); stroke-width: 1.2; }
+.f-ln { fill: none; stroke: var(--art-line); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.f-thin { fill: none; stroke: var(--art-line); stroke-opacity: .55; stroke-width: 1; stroke-linecap: round; }
+.f-eye { fill: var(--art-line); fill-opacity: .1; stroke: var(--art-line); stroke-width: 1.2; }
+.f-iris { fill: var(--art-line); }
+.f-dot { fill: var(--art-acc); }
+.f-mesh { fill: none; stroke: var(--art-acc); stroke-opacity: .4; stroke-width: .6; }
+.f-box { fill: none; stroke: var(--art-acc); stroke-width: 1.3; }
+.f-tag { fill: var(--art-acc); }
+.f-tagt { fill: var(--art-dark); font-weight: 700; }
+.face { width: 132px; height: 132px; border-radius: 14px; }
+.face-row { grid-template-columns: 132px minmax(0, 1fr); }
+
+/* ---------- About, nav and footer ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.about-text p { font-size: 18px; line-height: 1.7; }
+.about-text p + p { margin-top: 16px; }
+.glance { margin: 0; border-top: 1px solid var(--line); }
+.glance div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.glance dt { color: var(--muted); font-size: 14px; font-weight: 600; padding-top: 2px; }
+.glance dd { margin: 0; }
+.nav-right { display: flex; align-items: center; gap: 16px; flex: none; }
+.nav-cv { font-weight: 700; font-size: 14px; text-decoration: none; padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); white-space: nowrap; transition: background .2s, color .2s; }
+.nav-cv:hover { background: var(--accent); color: var(--on-accent); }
+footer { border-top: 1px solid color-mix(in srgb, var(--band-ink) 14%, transparent); }
+footer .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 20px 40px; align-items: center; padding-block: 28px 20px; }
+.foot-name { display: block; font: 600 20px var(--serif); color: var(--band-ink); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.foot-links a, .foot-top { color: var(--band-ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.foot-links a:hover, .foot-top:hover { color: var(--hi); }
+footer .foot-base { padding-block: 14px calc(18px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid color-mix(in srgb, var(--band-ink) 10%, transparent); font-size: 13px; }
+@media (max-width: 860px) { .about { grid-template-columns: minmax(0, 1fr); gap: 28px; } footer .foot { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .nav-cv { padding: 6px 12px; } }
+
+/* ---------- Look: Teal and coral, neutral graphics ---------- */
+#dance, .card[data-id="beedance"] .art { --art-bg: #2a2116; --art-line: #f3e9d2; --art-acc: #f2b33d; --art-dark: #2a2116; --art-text: #f3e9d2; }
+.face, .card[data-id="facial-expressions"] .art { --art-bg: #0e3b43; --art-line: #f3f1e8; --art-acc: #f2b33d; --art-dark: #0e3b43; --art-text: #f3f1e8; }
 </style>
 </head>
 <body>
@@ -565,30 +619,15 @@ summary .kind { display: none; }
     <div class="viz-title">Try it: how a waggle dance points to food</div>
     <div class="stage">
       <svg id="dance" viewBox="0 0 400 400" role="img" aria-label="A honeybee doing a waggle dance on the comb. The angle of its straight run shows the direction of food relative to the sun.">
-        <defs>
-          <pattern id="comb" width="24" height="41.57" patternUnits="userSpaceOnUse">
-            <path d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z M12 27.71 L12 41.57 M0 20.78 L-12 27.71 M24 20.78 L36 27.71" fill="none" stroke="#4a3a22" stroke-width="1.2"/>
-          </pattern>
-        </defs>
-        <rect width="400" height="400" fill="#2a2116"/>
-        <rect width="400" height="400" fill="url(#comb)" opacity=".8"/>
-        <g fill="#f3f1e8" font-family="Source Sans 3, sans-serif" font-size="14">
-          <line x1="200" y1="58" x2="200" y2="22" stroke="#f3f1e8" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <path d="M200 14 l-6 10 h12 z"/>
-          <text x="210" y="28">up = toward the sun</text>
-        </g>
-        <path id="angle-arc" fill="none" stroke="#f2b33d" stroke-width="1.5" opacity=".7"/>
-        <path id="run" stroke="#f2b33d" stroke-width="3" stroke-linecap="round" opacity=".85"/>
-        <path id="trail" fill="none" stroke="#f2b33d" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".55"/>
-        <text x="200" y="388" text-anchor="middle" fill="#b9a77f" font-family="Source Sans 3, sans-serif" font-size="13">solid = waggle run, dotted = return loops</text>
-        <g id="bee">
-          <ellipse cx="0" cy="-2" rx="9" ry="6" fill="#e8eef2" opacity=".55" transform="translate(-7 0) rotate(-25)"/>
-          <ellipse cx="0" cy="-2" rx="9" ry="6" fill="#e8eef2" opacity=".55" transform="translate(7 0) rotate(25)"/>
-          <ellipse cx="0" cy="6" rx="7" ry="11" fill="#f2b33d"/>
-          <path d="M-6.6 3 h13.2 M-6.8 8 h13.6 M-5.4 13 h10.8" stroke="#2a2116" stroke-width="2.6"/>
-          <circle cx="0" cy="-8" r="5" fill="#3a2e1d"/>
-          <circle cx="0" cy="-14" r="4.5" fill="#3a2e1d"/>
-        </g>
+        <defs><pattern id="comb" width="24" height="41.57" patternUnits="userSpaceOnUse"><path class="comb-ln" d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z M12 27.71 L12 41.57 M0 20.78 L-12 27.71 M24 20.78 L36 27.71"/></pattern></defs>
+        <rect class="art-bg" width="400" height="400"/>
+        <rect width="400" height="400" fill="url(#comb)"/>
+        <g font-size="14"><line class="a-guide" x1="200" y1="58" x2="200" y2="22"/><path class="a-text" d="M200 14 l-6 10 h12 z"/><text class="a-text" x="210" y="28">up = toward the sun</text></g>
+        <path id="angle-arc" class="a-arc"/>
+        <path id="run" class="a-run"/>
+        <path id="trail" class="a-trail"/>
+        <text class="a-sub" x="200" y="388" text-anchor="middle" font-size="13">solid = waggle run, dotted = return loops</text>
+        <g id="bee"><path class="b-leg" d="M-3.5 -5 L-9 -9.5 L-11 -8 M-4 -2.5 L-10.5 -1.5 L-12 1 M-3.5 0 L-8.5 6 L-9 9 M3.5 -5 L9 -9.5 L11 -8 M4 -2.5 L10.5 -1.5 L12 1 M3.5 0 L8.5 6 L9 9"/><path class="b-abd" d="M0 -0.5 C6.2 -0.5 7.2 8 3.2 15.5 C2 17.6 1 19 0 19.6 C-1 19 -2 17.6 -3.2 15.5 C-7.2 8 -6.2 -0.5 0 -0.5 Z"/><path class="b-seg" d="M-5.9 5 Q0 6.6 5.9 5 M-5.3 9.4 Q0 11 5.3 9.4 M-3.9 13.6 Q0 14.8 3.9 13.6"/><ellipse class="b-dk" cx="0" cy="-4.5" rx="4.6" ry="4.4"/><ellipse class="b-dk" cx="0" cy="-11" rx="3.3" ry="2.9"/><path class="b-ant" d="M-1.4 -13.4 Q-3.4 -17.5 -6.4 -18.6 M1.4 -13.4 Q3.4 -17.5 6.4 -18.6"/><path class="b-wing" d="M-1.5 -6 C-8 -8 -14.5 -1 -13 6 C-12 10 -6.5 8.5 -3 1 Z"/><path class="b-wing" d="M1.5 -6 C8 -8 14.5 -1 13 6 C12 10 6.5 8.5 3 1 Z"/><path class="b-vein" d="M-2.5 -4 L-11 4 M2.5 -4 L11 4"/></g>
       </svg>
     </div>
     <div class="controls">
@@ -611,13 +650,9 @@ summary .kind { display: none; }
   <div class="viz" id="demo-fer">
     <div class="viz-title">The avatar mirrors five expressions</div>
     <div class="face-row">
-      <svg class="face" viewBox="-60 -60 120 120" role="img" aria-label="Cartoon avatar face">
-        <circle r="52" fill="#f2b33d"/>
-        <path id="brow-l" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <path id="brow-r" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <ellipse id="eye-l" cx="-20" cy="-8" rx="5" ry="6" fill="#2a2116"/>
-        <ellipse id="eye-r" cx="20" cy="-8" rx="5" ry="6" fill="#2a2116"/>
-        <path id="mouth" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <svg class="face" viewBox="-60 -60 120 120" role="img" aria-label="Line drawing of the avatar face with facial landmarks marked">
+        <rect class="art-bg" x="-60" y="-60" width="120" height="120"/>
+        <g id="face-g" transform="translate(0 3) scale(.98)"></g>
       </svg>
       <div>
         <div class="moods" id="moods" role="group" aria-label="Pick an expression"></div>
@@ -728,17 +763,39 @@ summary .kind { display: none; }
     }
   ];
 
+  /* ---------- Avatar expressions ---------- */
+  const moods = {
+    happy:     { b: [-20, -24, -21], e: 3.4, w: 13, c: 21, m: 'M-13 21 Q0 33 13 21', u: 'M-13 21 Q0 25 13 21' },
+    sad:       { b: [-19, -21, -27], e: 3.3, w: 11, c: 27, m: 'M-11 27 Q0 19 11 27' },
+    angry:     { b: [-26, -21, -15], e: 2.3, w: 10, c: 25, m: 'M-10 25 Q0 22 10 25' },
+    surprised: { b: [-29, -33, -29], e: 5.4, w: 6, c: 25, m: 'M-6 25 Q0 13 6 25 Q0 37 -6 25' },
+    neutral:   { b: [-21, -22, -21], e: 3.7, w: 11, c: 24, m: 'M-11 24 Q0 24.5 11 24' }
+  };
+  window.faceMarkup = n => {
+    const m = moods[n], [o, mid, inn] = m.b, e = m.e;
+    const eye = x => `<path class="f-eye" d="M${x - 7} -7 Q${x} ${(-7 - e * 1.45).toFixed(1)} ${x + 7} -7 Q${x} ${(-7 + e * .9).toFixed(1)} ${x - 7} -7 Z"/><circle class="f-iris" cx="${x}" cy="-7.3" r="${Math.min(2.6, e * .62).toFixed(1)}"/>`;
+    const P = [[-25, o], [-7, inn], [7, inn], [25, o], [-22, -7], [-8, -7], [8, -7], [22, -7], [0, 10], [-m.w, m.c], [m.w, m.c], [0, 44], [-34, 8], [34, 8]];
+    const mesh = [[0, 4], [1, 5], [2, 6], [3, 7], [5, 8], [6, 8], [8, 9], [8, 10], [9, 12], [10, 13], [9, 11], [10, 11], [4, 12], [7, 13]];
+    return `<path class="f-thin" d="M-36 -12 Q-42 -5 -36 3 M36 -12 Q42 -5 36 3"/>
+      <path class="f-head" d="M0 -50 C25 -50 36 -32 36 -9 C36 17 21 40 0 45 C-21 40 -36 17 -36 -9 C-36 -32 -25 -50 0 -50 Z"/>
+      <path class="f-mesh" d="${mesh.map(([a, b]) => `M${P[a][0]} ${P[a][1]} L${P[b][0]} ${P[b][1]}`).join(' ')}"/>
+      <path class="f-ln" d="M-25 ${o} Q-16 ${mid} -7 ${inn} M25 ${o} Q16 ${mid} 7 ${inn}"/>
+      ${eye(-15)}${eye(15)}
+      <path class="f-thin" d="M0 -3 Q-1 6 -3.5 10 Q0 11.5 3 10"/>
+      ${m.u ? `<path class="f-thin" d="${m.u}"/>` : ''}<path class="f-ln" d="${m.m}"/>
+      ${P.map(([x, y]) => `<circle class="f-dot" cx="${x}" cy="${y}" r="1.5"/>`).join('')}`;
+  };
   /* ---------- Card art ---------- */
   const arts = {
-    bee: `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice"><defs><pattern id="comb2" width="24" height="41.57" patternUnits="userSpaceOnUse"><path d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z M12 27.71 L12 41.57 M0 20.78 L-12 27.71 M24 20.78 L36 27.71" fill="none" stroke="#4a3a22" stroke-width="1.2"/></pattern></defs><rect width="400" height="180" fill="#2a2116"/><rect width="400" height="180" fill="url(#comb2)" opacity=".8"/>
-      <path d="M170 60 L230 120 C260 150 290 90 230 60 C200 45 180 50 170 60 M170 60 L230 120 C200 150 140 120 150 80" fill="none" stroke="#f2b33d" stroke-width="2" stroke-dasharray="2 5" opacity=".7"/>
-      <g transform="translate(200 90) rotate(135) scale(1.8)"><g class="wig"><ellipse cx="-7" cy="-2" rx="9" ry="6" fill="#e8eef2" opacity=".55"/><ellipse cx="7" cy="-2" rx="9" ry="6" fill="#e8eef2" opacity=".55"/><ellipse cx="0" cy="6" rx="7" ry="11" fill="#f2b33d"/><path d="M-6.6 3 h13.2 M-6.8 8 h13.6 M-5.4 13 h10.8" stroke="#2a2116" stroke-width="2.6"/><circle cx="0" cy="-8" r="5" fill="#3a2e1d"/><circle cx="0" cy="-14" r="4.5" fill="#3a2e1d"/></g></g></svg>`,
-    face: `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice"><rect width="400" height="180" fill="#0e3b43"/>
-      ${[60, 140, 260, 340].map((x, i) => `<rect x="${x - 26}" y="${i % 2 ? 40 : 96}" width="52" height="52" rx="6" fill="none" stroke="#b9c9bd" stroke-opacity=".35" stroke-dasharray="4 4"/>`).join('')}
-      <g transform="translate(200 90)"><circle r="56" fill="#f2b33d"/><ellipse cx="-20" cy="-10" rx="5.5" ry="7" fill="#2a2116"/><ellipse cx="20" cy="-10" rx="5.5" ry="7" fill="#2a2116"/>
-      <g class="m1"><path d="M-30 -26 L-12 -26 M12 -26 L30 -26 M-15 22 Q0 22 15 22" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/></g>
-      <g class="m2"><path d="M-30 -30 L-12 -30 M12 -30 L30 -30 M-20 16 Q0 38 20 16" stroke="#2a2116" stroke-width="4" stroke-linecap="round" fill="none"/></g></g>
-      <rect x="138" y="28" width="124" height="124" rx="8" fill="none" stroke="#f3f1e8" stroke-width="2"/><g class="m1"><text x="146" y="146" fill="#f3f1e8" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">neutral</text></g><g class="m2"><text x="146" y="146" fill="#f3f1e8" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">happy</text></g></svg>`,
+    bee: `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice"><defs><pattern id="comb2" width="24" height="41.57" patternUnits="userSpaceOnUse"><path class="comb-ln" d="M12 0 L24 6.93 L24 20.78 L12 27.71 L0 20.78 L0 6.93 Z M12 27.71 L12 41.57 M0 20.78 L-12 27.71 M24 20.78 L36 27.71"/></pattern></defs><rect class="art-bg" width="400" height="180"/><rect width="400" height="180" fill="url(#comb2)"/>
+      <path class="a-trail" d="M170 60 L230 120 C260 150 290 90 230 60 C200 45 180 50 170 60 M170 60 L230 120 C200 150 140 120 150 80"/>
+      <g transform="translate(200 90) rotate(135) scale(2.5)"><g class="wig"><path class="b-leg" d="M-3.5 -5 L-9 -9.5 L-11 -8 M-4 -2.5 L-10.5 -1.5 L-12 1 M-3.5 0 L-8.5 6 L-9 9 M3.5 -5 L9 -9.5 L11 -8 M4 -2.5 L10.5 -1.5 L12 1 M3.5 0 L8.5 6 L9 9"/><path class="b-abd" d="M0 -0.5 C6.2 -0.5 7.2 8 3.2 15.5 C2 17.6 1 19 0 19.6 C-1 19 -2 17.6 -3.2 15.5 C-7.2 8 -6.2 -0.5 0 -0.5 Z"/><path class="b-seg" d="M-5.9 5 Q0 6.6 5.9 5 M-5.3 9.4 Q0 11 5.3 9.4 M-3.9 13.6 Q0 14.8 3.9 13.6"/><ellipse class="b-dk" cx="0" cy="-4.5" rx="4.6" ry="4.4"/><ellipse class="b-dk" cx="0" cy="-11" rx="3.3" ry="2.9"/><path class="b-ant" d="M-1.4 -13.4 Q-3.4 -17.5 -6.4 -18.6 M1.4 -13.4 Q3.4 -17.5 6.4 -18.6"/><path class="b-wing" d="M-1.5 -6 C-8 -8 -14.5 -1 -13 6 C-12 10 -6.5 8.5 -3 1 Z"/><path class="b-wing" d="M1.5 -6 C8 -8 14.5 -1 13 6 C12 10 6.5 8.5 3 1 Z"/><path class="b-vein" d="M-2.5 -4 L-11 4 M2.5 -4 L11 4"/></g></g></svg>`,
+    face: `<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice"><rect class="art-bg" width="400" height="180"/>
+      ${[60, 140, 260, 340].map((x, i) => `<rect x="${x - 26}" y="${i % 2 ? 40 : 96}" width="52" height="52" rx="4" fill="none" class="f-mesh" stroke-dasharray="3 4"/>`).join('')}
+      <g transform="translate(200 96) scale(1.34)"><g class="m1">${faceMarkup('neutral')}</g><g class="m2">${faceMarkup('happy')}</g></g>
+      <rect class="f-box" x="136" y="14" width="128" height="152" rx="4"/>
+      <g class="m1"><rect class="f-tag" x="136" y="14" width="62" height="18" rx="2"/><text class="f-tagt" x="143" y="27" font-size="12">neutral</text></g>
+      <g class="m2"><rect class="f-tag" x="136" y="14" width="54" height="18" rx="2"/><text class="f-tagt" x="143" y="27" font-size="12">happy</text></g></svg>`,
     blocks: (() => {
       const bits = '0110110101100101011001010111010000100000011000010111010000100000';
       let r = '';
@@ -920,20 +977,10 @@ summary .kind { display: none; }
   document.fonts?.ready.then(() => setInk(active));
   $('to-top').addEventListener('click', () => scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }));
 
-  /* ---------- Avatar expressions ---------- */
-  const moods = {
-    happy:     { m: 'M-18 16 Q0 34 18 16', bl: 'M-30 -24 L-12 -24', br: 'M12 -24 L30 -24', ry: 6 },
-    sad:       { m: 'M-16 26 Q0 12 16 26', bl: 'M-30 -18 L-12 -26', br: 'M12 -26 L30 -18', ry: 6 },
-    angry:     { m: 'M-15 22 Q0 16 15 22', bl: 'M-30 -28 L-12 -18', br: 'M12 -18 L30 -28', ry: 4 },
-    surprised: { m: 'M-8 20 Q0 36 8 20 Q0 4 -8 20', bl: 'M-30 -32 L-12 -32', br: 'M12 -32 L30 -32', ry: 8 },
-    neutral:   { m: 'M-14 20 Q0 20 14 20', bl: 'M-30 -22 L-12 -22', br: 'M12 -22 L30 -22', ry: 6 }
-  };
   const moodBox = $('moods'), names = Object.keys(moods);
   moodBox.innerHTML = names.map(n => `<button class="chip" type="button" data-m="${n}" aria-pressed="false">${n[0].toUpperCase() + n.slice(1)}</button>`).join('');
   const setMood = n => {
-    const m = moods[n];
-    $('mouth').setAttribute('d', m.m); $('brow-l').setAttribute('d', m.bl); $('brow-r').setAttribute('d', m.br);
-    $('eye-l').setAttribute('ry', m.ry); $('eye-r').setAttribute('ry', m.ry);
+    $('face-g').innerHTML = faceMarkup(n);
     moodBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === n));
   };
   let mi = 0, autoMood = true;
@@ -1067,7 +1114,7 @@ summary .kind { display: none; }
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let W = 0, H = 0, mx = null, my = null, vis = true;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const HI = css('--hi'), INK = css('--band-ink');
+  const HI = css('--fx-hi') || css('--hi'), INK = css('--fx-ink') || css('--band-ink');
   const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = band.clientWidth; H = band.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); init && init(); };
   band.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
   band.addEventListener('pointerleave', () => { mx = my = null; });
